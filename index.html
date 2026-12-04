@@ -98,9 +98,10 @@
     font-size: 17px;
   }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 56px 0 28px; }
+  header { padding: 32px 0 14px; }
+  #app { border-top: none; padding-top: 0; }
   h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.3; margin: 0 0 14px; letter-spacing: .02em; }
-  .lead { color: var(--muted); font-size: 18px; margin: 0 0 26px; }
+  .lead { color: var(--muted); font-size: 17px; margin: 0; }
   mark { background: none; color: var(--accent); font-weight: 700; }
   .btn {
     display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
@@ -137,9 +138,12 @@
 <header>
   <h1>中文贅字檢測工具</h1>
   <p class="lead">貼上文章，自動標出同一段裡重複太多次的<mark>「的」</mark><mark>「了」</mark><mark>「是」</mark>等虛詞，再看看哪些可以刪。免費、免註冊，寫報告、論文、作文、文案都能用來自我校稿。</p>
-  <a class="btn" href="https://alicelittleveg--2-1yhzqe.streamlit.app/" rel="noopener">開始檢測 →</a>
-  <span class="sub">也可以直接在下方使用</span>
 </header>
+
+<section id="app">
+  <iframe class="app-frame" src="https://alicelittleveg--2-1yhzqe.streamlit.app/?embed=true" title="中文贅字檢測工具"></iframe>
+  <p class="note">如果上方顯示「app 正在喚醒」，請稍等幾十秒，或<a href="https://alicelittleveg--2-1yhzqe.streamlit.app/" rel="noopener">在新分頁開啟工具</a>。</p>
+</section>
 
 <section>
   <h2>它會幫你標出什麼？</h2>
@@ -169,11 +173,6 @@
   </ul>
 </section>
 
-<section id="app">
-  <h2>直接在這裡使用</h2>
-  <iframe class="app-frame" src="https://alicelittleveg--2-1yhzqe.streamlit.app/?embed=true" title="中文贅字檢測工具" loading="lazy"></iframe>
-  <p class="note">如果上方顯示「app 正在喚醒」，請稍等幾十秒，或<a href="https://alicelittleveg--2-1yhzqe.streamlit.app/" rel="noopener">在新分頁開啟工具</a>。</p>
-</section>
 
 <section>
   <h2>常見問題</h2>
