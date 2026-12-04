@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文贅字檢測工具｜免費線上找出重複的「的」「了」（冗字檢查）</title>
+<meta name="description" content="免費的中文贅字／冗字檢測工具：貼上文章，自動標出同一段裡重複太多次的「的」「了」「是」「在」等虛詞，並統計使用次數。適合寫報告、論文、作文、文案時自我校稿。">
+<link rel="canonical" href="https://alicelittleveg.github.io/">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="中文贅字檢測工具">
+<meta property="og:title" content="中文贅字檢測工具｜找出重複太多次的「的」「了」">
+<meta property="og:description" content="貼上文章，自動標出每段重複過多的虛詞，並列出使用次數。免費、免註冊。">
+<meta property="og:url" content="https://alicelittleveg.github.io/">
+<meta property="og:image" content="https://alicelittleveg.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "中文贅字檢測工具",
+  "alternateName": ["中文冗字檢測工具", "贅字檢查", "冗字檢查"],
+  "url": "https://alicelittleveg.github.io/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "zh-Hant",
+  "description": "貼上中文文章，自動標出同一段落中重複過多的虛詞（的、了、是、在等），並統計使用次數。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "什麼是贅字（冗字）？",
+      "acceptedAnswer": { "@type": "Answer", "text": "贅字（又稱冗字、贅詞）是指拿掉後句子意思不變、甚至更通順的字。中文寫作裡最常見的是「的」「了」「是」「在」這類虛詞，一句話裡用太多會讓文章顯得拖沓。" }
+    },
+    {
+      "@type": "Question",
+      "name": "這個工具怎麼判斷贅字？",
+      "acceptedAnswer": { "@type": "Answer", "text": "工具會逐段計算常見虛詞出現的次數，只要某個虛詞在同一段裡超過你設定的次數（預設 3 次，可調 2 到 10 次），就會用紅色標出來，側欄也會列出整篇文章最常用的虛詞。" }
+    },
+    {
+      "@type": "Question",
+      "name": "被標紅的字一定要刪掉嗎？",
+      "acceptedAnswer": { "@type": "Answer", "text": "不一定。工具只計算次數，不懂語意，標紅代表「這段這個字用得比較多，值得回頭看一下」，要不要改還是由你判斷。" }
+    },
+    {
+      "@type": "Question",
+      "name": "需要付費或註冊嗎？我的文章會被保存嗎？",
+      "acceptedAnswer": { "@type": "Answer", "text": "免費、不用註冊。工具本身不提供儲存文章的功能，按下檢測後只在當下計算並顯示結果。" }
+    },
+    {
+      "@type": "Question",
+      "name": "簡體中文可以用嗎？",
+      "acceptedAnswer": { "@type": "Answer", "text": "可以。檢查的虛詞大多是繁簡同形的字（如的、了、是、在、和），但少數字（如這、對、個、還、著、嗎）只會比對繁體寫法。" }
+    }
+  ]
+}
+</script>
+
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LB73SCWDRQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LB73SCWDRQ');
+</script>
+
+<style>
+  :root {
+    --ink: #1f2328;
+    --muted: #5b6470;
+    --line: #e3e6ea;
+    --bg: #fbfaf7;
+    --card: #ffffff;
+    --accent: #c2410c;
+    --accent-soft: #fff1e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.75;
+    font-size: 17px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 28px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.3; margin: 0 0 14px; letter-spacing: .02em; }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 26px; }
+  mark { background: none; color: var(--accent); font-weight: 700; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 13px 26px; border-radius: 10px; font-weight: 700; font-size: 17px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .sub { margin-left: 14px; color: var(--muted); font-size: 15px; }
+  section { padding: 30px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 14px; }
+  .demo {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; font-size: 16px;
+  }
+  .demo .label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .demo .hit { color: #d1242f; font-weight: 700; }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; margin: 0; }
+  .chips li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-weight: 600; }
+  .app-frame {
+    width: 100%; height: 720px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  }
+  .note { color: var(--muted); font-size: 15px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: 10px 0 2px; }
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>中文贅字檢測工具</h1>
+  <p class="lead">貼上文章，自動標出同一段裡重複太多次的<mark>「的」</mark><mark>「了」</mark><mark>「是」</mark>等虛詞，再看看哪些可以刪。免費、免註冊，寫報告、論文、作文、文案都能用來自我校稿。</p>
+  <a class="btn" href="https://alicelittleveg--2-1yhzqe.streamlit.app/" rel="noopener">開始檢測 →</a>
+  <span class="sub">也可以直接在下方使用</span>
+</header>
+
+<section>
+  <h2>它會幫你標出什麼？</h2>
+  <div class="demo">
+    <div class="label">範例（「的」在同一段出現超過 3 次）</div>
+    這是我<span class="hit">的</span>研究<span class="hit">的</span>初步<span class="hit">的</span>成果<span class="hit">的</span>整理。
+  </div>
+  <p>改成「這是我初步研究成果的整理」，意思一樣，讀起來更俐落。工具不會替你改，它只把<strong>可能多餘的地方標出來</strong>，讓你一眼看到該回頭檢查哪裡。</p>
+</section>
+
+<section>
+  <h2>怎麼用</h2>
+  <ol class="steps">
+    <li>把文章貼進輸入框（可以多段，工具會逐段檢查）。</li>
+    <li>用滑桿設定門檻：同一段裡某個字出現超過幾次才標紅（預設 3 次，可調 2 到 10 次）。</li>
+    <li>按「檢測」。超過門檻的字會變紅色，側欄的統計報告會列出整篇最常用的虛詞和次數。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>會檢查哪些字</h2>
+  <ul class="chips">
+    <li>的</li><li>了</li><li>而</li><li>就</li><li>是</li><li>在</li><li>和</li><li>也</li>
+    <li>不</li><li>有</li><li>著</li><li>那</li><li>要</li><li>對</li><li>這</li><li>個</li>
+    <li>嗎</li><li>吧</li><li>呢</li><li>還</li>
+  </ul>
+</section>
+
+<section id="app">
+  <h2>直接在這裡使用</h2>
+  <iframe class="app-frame" src="https://alicelittleveg--2-1yhzqe.streamlit.app/?embed=true" title="中文贅字檢測工具" loading="lazy"></iframe>
+  <p class="note">如果上方顯示「app 正在喚醒」，請稍等幾十秒，或<a href="https://alicelittleveg--2-1yhzqe.streamlit.app/" rel="noopener">在新分頁開啟工具</a>。</p>
+</section>
+
+<section>
+  <h2>常見問題</h2>
+  <details>
+    <summary>什麼是贅字（冗字）？</summary>
+    <p>贅字（又稱冗字、贅詞）是指拿掉後句子意思不變、甚至更通順的字。中文寫作裡最常見的是「的」「了」「是」「在」這類虛詞，一句話裡用太多會讓文章顯得拖沓。</p>
+  </details>
+  <details>
+    <summary>這個工具怎麼判斷贅字？</summary>
+    <p>工具會逐段計算常見虛詞出現的次數，只要某個虛詞在同一段裡超過你設定的次數（預設 3 次，可調 2 到 10 次），就會用紅色標出來，側欄也會列出整篇文章最常用的虛詞。</p>
+  </details>
+  <details>
+    <summary>被標紅的字一定要刪掉嗎？</summary>
+    <p>不一定。工具只計算次數，不懂語意，標紅代表「這段這個字用得比較多，值得回頭看一下」，要不要改還是由你判斷。</p>
+  </details>
+  <details>
+    <summary>需要付費或註冊嗎？我的文章會被保存嗎？</summary>
+    <p>免費、不用註冊。工具本身不提供儲存文章的功能，按下檢測後只在當下計算並顯示結果。</p>
+  </details>
+  <details>
+    <summary>簡體中文可以用嗎？</summary>
+    <p>可以。檢查的虛詞大多是繁簡同形的字（如的、了、是、在、和），但少數字（如這、對、個、還、著、嗎）只會比對繁體寫法。</p>
+  </details>
+</section>
+
+<footer>
+  中文贅字檢測工具（冗字檢查／贅詞檢查）· 由 <a href="https://github.com/Alicelittleveg" rel="noopener">Alicelittleveg</a> 製作 · 工具以 Streamlit 架設
+</footer>
+
+</div>
+</body>
+</html>
